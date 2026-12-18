@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sushi Train Showdown — 60 Cards, 8 Customers, 24 Dishes</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ TITLE / COVER ============ -->
+  <section id="screen-title" class="screen">
+    <div class="awning" aria-hidden="true"></div>
+    <header class="title-head">
+      <div class="lantern l1" aria-hidden="true">寿</div>
+      <div class="title-block">
+        <p class="kicker">KAITEN-ZUSHI CARD DUEL · 回転寿司</p>
+        <h1>SUSHI TRAIN<br><span>SHOWDOWN</span></h1>
+        <p class="tagline">Grab plates off the belt, complete your customer's order,
+          and out-serve Rival Chef Goro before he steals your salmon.</p>
+      </div>
+      <div class="lantern l2" aria-hidden="true">司</div>
+    </header>
+
+    <div class="cover-stage">
+      <div class="cover-chef" id="cover-chef" aria-hidden="true"></div>
+      <div class="cover-belt-wrap">
+        <div class="belt-track cover-belt" id="cover-belt"></div>
+        <div class="belt-rail" aria-hidden="true"></div>
+      </div>
+      <div class="cover-side">
+        <div class="order-card mini" id="cover-order"></div>
+        <div class="score-chip">YOU <b>¥1,240</b> · GORO <b>¥980</b></div>
+        <div class="tip-floater-static">+¥120 TIP</div>
+      </div>
+    </div>
+
+    <nav class="title-menu">
+      <button id="btn-start" class="btn btn-big btn-red">▶ Start Service</button>
+      <button id="btn-endless" class="btn btn-big btn-gold">∞ Endless Service</button>
+      <button id="btn-menu" class="btn btn-big btn-green">▤ Menu Book · 24 Dishes</button>
+      <button id="btn-help" class="btn btn-big btn-cream">? How to Play</button>
+      <button id="btn-sound" class="btn btn-big btn-cream" aria-label="Toggle music">♪ Music: On</button>
+    </nav>
+
+    <div class="customer-strip" id="customer-strip" aria-label="Choose a customer"></div>
+
+    <footer class="depth-strip">
+      <span><b>60</b> cards</span><span><b>6</b> dish families</span><span><b>24</b> dishes</span>
+      <span><b>8</b> customers</span><span><b>3</b> plate tiers</span><span><b>×3</b> tip chains</span>
+      <span>lunch + dinner shifts</span><span>endless mode</span>
+    </footer>
+  </section>
+
+  <!-- ============ BATTLE / TABLE ============ -->
+  <section id="screen-battle" class="screen hidden">
+    <div class="topbar">
+      <div class="brand">● SUSHI TRAIN <span>SHOWDOWN</span></div>
+      <div class="event-strip" id="event-strip"></div>
+      <div class="top-actions">
+        <button id="btn-battle-menu" class="btn btn-small btn-cream">▤ Menu</button>
+        <button id="btn-battle-help" class="btn btn-small btn-cream">? Help</button>
+        <button id="btn-quit" class="btn btn-small btn-cream">✕ Quit</button>
+      </div>
+    </div>
+
+    <div class="rival-row panel">
+      <div class="chef-box" id="rival-chef"></div>
+      <div class="rival-main">
+        <div class="row-head">
+          <b>Rival Chef Goro</b>
+          <span class="score rival-score" id="rival-score">¥0</span>
+          <span class="served" id="rival-served"></span>
+          <span class="intent" id="rival-intent"></span>
+        </div>
+        <div class="mini-hand" id="rival-hand"></div>
+      </div>
+      <div class="order-card mini" id="rival-order"></div>
+    </div>
+
+    <div class="belt-zone">
+      <div class="belt-labels">
+        <span class="phase-chip" id="phase-chip">☀ LUNCH SHIFT</span>
+        <span class="turn-chip" id="turn-chip">Turn 1 / 14</span>
+        <span class="special-chip" id="special-chip"></span>
+        <span class="deck-chip" id="deck-chip"></span>
+      </div>
+      <div class="belt-track" id="belt"></div>
+      <div class="belt-rail" aria-hidden="true"></div>
+      <p class="belt-hint" id="belt-hint">Click a plate (or press 1–6) to take it into your hand.</p>
+    </div>
+
+    <div class="player-row panel">
+      <div class="order-card" id="player-order"></div>
+      <div class="player-main">
+        <div class="row-head">
+          <b>Your hand</b> <span class="hand-count" id="hand-count"></span>
+          <span class="chain-chip" id="chain-chip"></span>
+          <span class="msg" id="msg" role="status" aria-live="polite"></span>
+        </div>
+        <div class="hand" id="player-hand"></div>
+      </div>
+      <div class="player-side">
+        <div class="chef-box small" id="player-chef"></div>
+        <div class="score you-score" id="you-score">¥0</div>
+        <div class="hearts" id="hearts" aria-label="Customer satisfaction hearts"></div>
+        <div class="action-btns">
+          <button id="btn-serve" class="btn btn-red" disabled>SERVE ⏎</button>
+          <button id="btn-discard" class="btn btn-cream" disabled>Discard +¥30 ␣</button>
+          <button id="btn-endturn" class="btn btn-green" disabled>End Turn (E)</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="keys-hint">
+      Keys: <b>1–6</b> take plate · <b>←/→</b> select hand card · <b>Enter</b> serve ·
+      <b>Space</b> discard selected · <b>E</b> end turn · <b>M</b> menu · <b>H</b> help
+    </footer>
+  </section>
+
+  <!-- ============ MENU BOOK ============ -->
+  <section id="screen-menu" class="screen hidden">
+    <div class="topbar">
+      <div class="brand">▤ MENU BOOK <span>24 DISHES · 6 FAMILIES · 3 PLATE TIERS</span></div>
+      <div class="top-actions">
+        <button id="btn-menu-back" class="btn btn-small btn-red">← Back</button>
+      </div>
+    </div>
+    <div class="menu-layout">
+      <div class="menu-grid" id="menu-grid"></div>
+      <aside class="inspector panel" id="inspector"></aside>
+    </div>
+    <footer class="depth-strip">
+      <span class="tier-blue">● blue plate &lt; ¥150</span>
+      <span class="tier-red">● red plate ¥150–299</span>
+      <span class="tier-gold">● gold plate ¥300+</span>
+      <span>freshness fades on the belt — grab plates early for full price</span>
+    </footer>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="screen-result" class="screen hidden">
+    <div class="awning" aria-hidden="true"></div>
+    <div class="result-card panel" id="result-card"></div>
+  </section>
+
+  <!-- ============ HELP MODAL ============ -->
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="How to play">
+    <div class="modal-card panel">
+      <h2>How to Play</h2>
+      <ul class="help-list">
+        <li><b>Goal:</b> reach the customer's ¥ target before Rival Chef Goro, or lead when the shift ends.</li>
+        <li><b>The belt:</b> 6 plates ride the conveyor. On your turn take <b>1 plate</b> (click, or keys 1–6). Freshness % falls every round — fresher plates pay more.</li>
+        <li><b>Orders:</b> your customer wants 3 dish families (e.g. Nigiri + Maki + Tea). Hold all three, then press <b>SERVE</b> (Enter) for the plate prices plus a tip.</li>
+        <li><b>Tip chain:</b> serve on consecutive turns to raise the tip multiplier up to ×3. The ★ dish on the order pays a +¥80 bonus.</li>
+        <li><b>Discard:</b> select a hand card (←/→ or click) and press Space to sell it back for ¥30, once per turn.</li>
+        <li><b>Goro steals:</b> he grabs plates he needs — and plates <i>you</i> need. Watch his intent bubble.</li>
+        <li><b>Hearts:</b> if an order's patience runs out you lose a ♥. Lose all five and the customer walks.</li>
+        <li><b>Shifts:</b> lunch turns into dinner — gold plates ride more often, and events like Lunch Rush double tips.</li>
+        <li><b>Growth:</b> clear all 8 customers to unlock every dish, earn stars, then chase the Endless Service record. No hard fail — retry any customer freely.</li>
+      </ul>
+      <button id="btn-help-close" class="btn btn-red btn-big">Got it — back to the belt</button>
+    </div>
+  </div>
+
+  <div id="floaters" aria-hidden="true"></div>
+</div>
+<script src="./game.js"></script>
+</body>
+</html>
